@@ -1,12 +1,14 @@
 { ... }:
 {
+  imports = [ ./app.nix ];
+  boot.initrd.availableKernelModules = [ "ata_piix" "mptspi" "vmw_pvscsi" "sd_mod" "sr_mod" ];
   disko.devices.disk.main = {
     type = "disk";
     device = "/dev/sda";
     content = {
       type = "gpt";
       partitions = {
-        boot = { size = "1M"; type = "EF02"; };            # bios_grub
+        boot = { size = "1M"; type = "EF02"; };
         root = { size = "100%"; content = { type = "filesystem"; format = "ext4"; mountpoint = "/"; }; };
       };
     };

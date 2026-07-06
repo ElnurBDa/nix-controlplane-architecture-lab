@@ -9,13 +9,13 @@
   let
     mkHost = modules: nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      modules = [ ./common.nix ] ++ modules;
+      modules = [ ./modules/common.nix ./modules/net.nix ] ++ modules;
     };
   in {
     nixosConfigurations = {
-      controller = mkHost [ ./hosts/controller.nix ];
-      prod = mkHost [ disko.nixosModules.disko ./hosts/prod.nix ];
-      dev  = mkHost [ disko.nixosModules.disko ./hosts/dev.nix ];
+      controller = mkHost [ ./hosts/controller ];
+      prod = mkHost [ disko.nixosModules.disko ./hosts/prod ];
+      dev  = mkHost [ disko.nixosModules.disko ./hosts/dev ];
     };
   };
 }
