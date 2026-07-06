@@ -18,6 +18,6 @@
   security.sudo.wheelNeedsPassword = false;
 
   zramSwap.enable = true;
-  environment.systemPackages = with pkgs; [ git vim ];
+  environment.systemPackages = with pkgs; [ git vim btop ];
   system.stateVersion = "25.11";
 }
